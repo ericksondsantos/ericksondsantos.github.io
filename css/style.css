@@ -20,6 +20,11 @@ h2 {
   text-shadow: 5px 5px 5px rgba(0, 0, 0, 1);
 }
 
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
 .profile {
   width: 100dvw;
   height: 100dvh;
@@ -27,6 +32,13 @@ h2 {
   align-items: center;
   justify-content: center;
   text-align: center;
+}
+
+.profile,
+.profileContainer,
+.footer {
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 
 .profileContainer {
@@ -46,6 +58,10 @@ h2 {
     transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
     filter 1.2s ease;
   will-change: opacity, transform, filter;
+  min-height: calc(100dvh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .profileContainer.is-visible {

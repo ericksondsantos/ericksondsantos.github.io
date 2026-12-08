@@ -47,12 +47,28 @@
 
       const profileObserver = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
-            entry.target.classList.toggle("is-visible", entry.isIntersecting);
+          const enteringContainer = entries.find(
+            (entry) => entry.isIntersecting && entry.intersectionRatio > 0
+          )?.target;
+
+          profileContainers.forEach((container) => {
+            container.classList.toggle("is-visible", container === enteringContainer);
           });
+
+          if (!enteringContainer) {
+            const visibleContainer = [...profileContainers].find((container) => {
+              const bounds = container.getBoundingClientRect();
+              return bounds.bottom > 0 && bounds.top < window.innerHeight;
+            });
+
+            profileContainers.forEach((container) => {
+              container.classList.toggle("is-visible", container === visibleContainer);
+            });
+          }
         },
         {
-          threshold: 0.15,
+          threshold: 0,
+          rootMargin: "0px",
         }
       );
 
