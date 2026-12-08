@@ -131,3 +131,61 @@ input::-webkit-inner-spin-button {
   0% { opacity: 0.4; transform: scale(0.8); }
   100% { opacity: 1; transform: scale(1.2); }
 }
+
+@media (max-width: 767px) {
+  .gameContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .gameContainer h2 {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+  }
+
+  .feedback {
+    min-height: 3.5rem;
+    font-size: clamp(1.25rem, 6vw, 2rem);
+  }
+
+  .statsContainer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 0;
+    margin: 0.25rem 0 0.75rem;
+  }
+
+  .stats {
+    margin: 0.25rem;
+    padding: 0.75rem 0.25rem;
+  }
+
+  .equation {
+    font-size: clamp(2.5rem, 16vw, 5rem);
+    padding: 0.25rem;
+    margin: 0.25rem;
+  }
+
+  .inputContainer {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) 56px;
+    gap: 0.5rem;
+  }
+
+  .gameContainer input,
+  .submitBtn,
+  .randomizeBtn {
+    min-width: 0;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .gameContainer input {
+    font-size: clamp(1.25rem, 7vw, 2rem);
+  }
+
+  .submitBtn,
+  .randomizeBtn {
+    font-size: 1.5rem;
+  }
+}
