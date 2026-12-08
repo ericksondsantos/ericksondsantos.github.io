@@ -1,11 +1,19 @@
+html,
+body {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+
 body {
   display: grid;
   grid-template-rows: auto auto auto;
   font-family: "Roboto", "Lilita One", sans-serif;
   font-style: normal;
   color: #ffffff;
-  background: linear-gradient(45deg, #58014a, #110468);
-  background-attachment: fixed;
+  background:
+    linear-gradient(45deg, rgba(88, 1, 74, 0.65), rgba(17, 4, 104, 0.65)),
+    url("/images/profile.png") center / cover no-repeat fixed;
 }
 
 h2 {
@@ -15,27 +23,51 @@ h2 {
 .profile {
   width: 100dvw;
   height: 100dvh;
-  background: url("/images/profile.png");
-  background-size:cover;
-  background-position: center;
-  padding: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
 .profileContainer {
-  max-width: 100dvw;
-  margin: 2%;
+  width: calc(100% - 4rem);
+  max-width: 1200px;
+  box-sizing: border-box;
+  margin: 2rem auto;
   padding: 5rem;
   border-radius: 15px;
   background-color: rgba(255, 255, 255, 0.25);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(60px) scale(0.97);
+  filter: blur(4px);
+  transition:
+    opacity 1.2s ease,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.2s ease;
+  will-change: opacity, transform, filter;
+}
+
+.profileContainer.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profileContainer {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
 }
 
 .footer {
   text-align: center;
   width: 100%;
   padding: 2rem;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: rgba(59, 59, 94, 1000);
   font-family: "Roboto", sans-serif;
 }
 

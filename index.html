@@ -42,5 +42,23 @@
         <a class="footerLink" href="https://ericksondsantos.github.io/flames.html">Flames</a>
         <p class="quote">“Nothing is more difficult, and therefore more precious, than to be able to decide.”</p>
     </footer>
+    <script>
+      const profileContainers = document.querySelectorAll(".profileContainer");
+
+      const profileObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle("is-visible", entry.isIntersecting);
+          });
+        },
+        {
+          threshold: 0.15,
+        }
+      );
+
+      profileContainers.forEach((container) => {
+        profileObserver.observe(container);
+      });
+    </script>
   </body>
 </html>

@@ -3,7 +3,7 @@ const yourName = document.getElementById('yourName');
 const theirName = document.getElementById('theirName');
 const feedback = document.getElementById('feedback');
 
-function checkAnswer(event) {
+function match(event) {
     event.preventDefault(); // Prevents page reload on form submit
     const name1 = new Set(yourName.value.trim().toLowerCase().replace(/[^a-z]/g, ""));
     const name2 = new Set(theirName.value.trim().toLowerCase().replace(/[^a-z]/g, ""));
