@@ -41,6 +41,16 @@ html {
   text-align: center;
 }
 
+.profile h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+.profile p {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+}
+
 .profile,
 .profileContainer,
 .footer {
